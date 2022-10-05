@@ -154,6 +154,8 @@ function filter_handicaps() {
 			'hide_empty' => true,
 		)
 	);
+        
+        // Permet de remettre à zéro les filtres au clic sur un bouton aucun filtre ou autre        
 
 	$handicapsSlugs = array();
 	foreach ( $handicaps as $handicap ) {
