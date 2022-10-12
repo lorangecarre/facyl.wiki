@@ -2,12 +2,14 @@
 
 ## HTML
 
+### Barre de recherche
 ```html
-//barre de recherche
 <input type="text" name="search" id="searchbar" class="searchbar" placeholder="Rechercher...">
 <a href="#" class="search-button">Rechercher</a>
+```
 
-//affichage resultats
+### Affichage resultats
+```html
 <?php $projects = new WP_Query([
 	'post_type' => 'post',
 	'posts_per_page' => -1,
@@ -24,7 +26,10 @@
     <?php wp_reset_postdata(); ?>
 <?php endif; ?>
 
-//template-parts realistations
+```
+
+### Template-parts realisations
+```html
 <div class="article">
   <?php echo get_the_post_thumbnail( get_the_ID(), 'large' ); ?>
   <div class="article-info">
@@ -33,7 +38,6 @@
     <a href="<?php echo esc_html( get_the_guid() ) ?>" target="_blank">Lire la suite</a>
   </div>
 </div>
-
 ```
 
 ## A ajouter dans fonction.php
