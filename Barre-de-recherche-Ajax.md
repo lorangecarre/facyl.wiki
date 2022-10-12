@@ -4,7 +4,8 @@ Le code HTML est excatement le même que pour les filtres ajax
 
 ## A ajouter dans fonction.php
 
-`function filter_projects_keyword() {
+`
+function filter_projects_keyword() {
 	$keyword   = $_POST['keyword'];
 	$ajaxposts = new WP_Query( [
 		'post_type'      => 'post',
