@@ -1,6 +1,40 @@
 # Notions communes
 
-Le code HTML est excatement le même que pour les filtres ajax
+## HTML
+
+```html
+//barre de recherche
+<input type="text" name="search" id="searchbar" class="searchbar" placeholder="Rechercher...">
+<a href="#" class="search-button">Rechercher</a>
+
+//affichage resultats
+<?php $projects = new WP_Query([
+	'post_type' => 'post',
+	'posts_per_page' => -1,
+	'order_by' => 'date',
+	'order' => 'desc',
+	]);
+
+ if ( $projects->have_posts() ) : ?>
+      <div class="articles newsPreview">
+        <?php while ( $projects->have_posts() ) : $projects->the_post();
+             get_template_part( 'template-parts/component/realisations' );
+         endwhile; ?>
+      </div>
+    <?php wp_reset_postdata(); ?>
+<?php endif; ?>
+
+//template-parts realistations
+<div class="article">
+  <?php echo get_the_post_thumbnail( get_the_ID(), 'large' ); ?>
+  <div class="article-info">
+    <h3><?php echo esc_html( get_the_title() ) ?></h3>
+    <p><?php echo esc_html( get_the_excerpt() ) ?></p>
+    <a href="<?php echo esc_html( get_the_guid() ) ?>" target="_blank">Lire la suite</a>
+  </div>
+</div>
+
+```
 
 ## A ajouter dans fonction.php
 
