@@ -1,3 +1,4 @@
+```html
 <label> Votre prénom
     [text* prenom] </label>
 <label> Votre nom
@@ -11,3 +12,4 @@
 <label for="message"> Votre message (facultatif)
     [textarea message] </label>
 [submit "Envoyer"]
+```
